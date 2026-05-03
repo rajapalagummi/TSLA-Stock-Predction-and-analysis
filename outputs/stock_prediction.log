@@ -1,0 +1,87 @@
+2026-05-03 03:45:39,734 | INFO | ============================================================
+2026-05-03 03:45:39,734 | INFO | QUANTITATIVE ANALYTICS & EXPERIMENTATION ENGINE
+2026-05-03 03:45:39,734 | INFO |   Symbol : TSLA
+2026-05-03 03:45:39,734 | INFO |   NewsAPI: No key — synthetic sentiment
+2026-05-03 03:45:39,734 | INFO | ============================================================
+2026-05-03 03:45:39,815 | INFO | 
+Step 1 — Fetching TSLA stock data...
+2026-05-03 03:45:40,016 | INFO |   137 trading days loaded
+2026-05-03 03:45:40,020 | INFO | 
+Step 2 — News sentiment...
+2026-05-03 03:45:40,026 | INFO |   Generating synthetic sentiment (no API key)
+2026-05-03 03:45:40,030 | INFO |   Sentiment for 21 days
+2026-05-03 03:45:40,030 | INFO | 
+Step 3 — TF-IDF...
+2026-05-03 03:45:40,033 | INFO |   13 TF-IDF terms
+2026-05-03 03:45:40,033 | INFO | 
+Step 4 — Merging...
+2026-05-03 03:45:40,037 | INFO |   Final: (122, 42) | Up days: 50.0%
+2026-05-03 03:45:40,037 | INFO | 
+Step 5 — Visualisations...
+2026-05-03 03:45:41,349 | INFO |   ✅ Visualisations saved
+2026-05-03 03:45:41,349 | INFO | 
+Step 6 — Correlation heatmap...
+2026-05-03 03:45:41,493 | INFO |   ✅ Correlation heatmap saved
+2026-05-03 03:45:41,493 | INFO | 
+Step 7 — Feature preparation...
+2026-05-03 03:45:41,493 | INFO |   28 features (15 base + 13 TF-IDF)
+2026-05-03 03:45:41,494 | INFO | 
+Step 8 — Classification models...
+2026-05-03 03:45:41,494 | INFO |   NOTE: ROC computed on CV test folds only (honest evaluation)
+2026-05-03 03:45:41,494 | INFO |   RandomForest...
+2026-05-03 03:45:44,666 | INFO |     Acc=0.5000 | F1=0.5034 | AUC=0.5128
+2026-05-03 03:45:44,666 | INFO |   XGBoost...
+2026-05-03 03:45:46,403 | INFO |     Acc=0.5300 | F1=0.5303 | AUC=0.4873
+2026-05-03 03:45:46,403 | INFO |   SVM...
+2026-05-03 03:45:46,654 | INFO |     Acc=0.5300 | F1=0.5652 | AUC=0.5222
+2026-05-03 03:45:46,655 | INFO |   LogisticRegression...
+2026-05-03 03:45:46,754 | INFO |     Acc=0.5400 | F1=0.5363 | AUC=0.5589
+2026-05-03 03:45:46,754 | INFO |   VotingClassifier...
+2026-05-03 03:45:47,528 | INFO | 
+  Results:
+                    Accuracy  Precision  Recall      F1     AUC
+RandomForest            0.50     0.4850  0.6156  0.5034  0.5128
+XGBoost                 0.53     0.4935  0.6042  0.5303  0.4873
+SVM                     0.53     0.5156  0.6909  0.5652  0.5222
+LogisticRegression      0.54     0.4925  0.6341  0.5363  0.5589
+VotingClassifier        0.58     0.0000  0.0000  0.5724  0.5396
+2026-05-03 03:45:47,528 | INFO | 
+Step 9 — Classification charts...
+2026-05-03 03:45:47,623 | INFO |   ✅ Charts saved
+2026-05-03 03:45:47,623 | INFO | 
+Step 10 — Feature importance...
+2026-05-03 03:45:47,637 | INFO |   ✅ Top 3: ['MACD', 'Lag_3', 'Lag_2']
+2026-05-03 03:45:47,637 | INFO | 
+Step 11 — Regression (price prediction)...
+2026-05-03 03:45:47,722 | INFO |   MAE=$17.09 | RMSE=$20.28 | R²=-0.4693
+2026-05-03 03:45:47,735 | INFO |   ✅ Regression chart saved
+2026-05-03 03:45:47,735 | INFO | 
+Step 12 — A/B experimentation...
+2026-05-03 03:45:47,965 | INFO |   Model A: 0.5542 | Model B: 0.5421 | p=0.7014 | Fail to reject H0 — no significant difference at alpha=0.05
+2026-05-03 03:45:47,979 | INFO |   ✅ A/B experiment saved
+2026-05-03 03:45:47,979 | INFO | 
+============================================================
+2026-05-03 03:45:47,979 | INFO | COMPLETE
+2026-05-03 03:45:47,979 | INFO |   Best model: LogisticRegression (AUC=0.5589)
+2026-05-03 03:45:47,979 | INFO |   Regression: MAE=$17.09 | R²=-0.4693
+2026-05-03 03:45:47,980 | INFO |   A/B: Fail to reject H0 — no significant difference at alpha=0.05
+2026-05-03 03:45:47,980 | INFO | 
+  Outputs → /Users/raja/Downloads/stock_prediction/outputs
+2026-05-03 03:45:47,980 | INFO |     ab_experiment.html
+2026-05-03 03:45:47,980 | INFO |     actual_vs_predicted.html
+2026-05-03 03:45:47,980 | INFO |     candlestick.html
+2026-05-03 03:45:47,980 | INFO |     classification_metrics.html
+2026-05-03 03:45:47,980 | INFO |     correlation_heatmap.png
+2026-05-03 03:45:47,980 | INFO |     cumulative_return_volume.png
+2026-05-03 03:45:47,980 | INFO |     feature_importance.html
+2026-05-03 03:45:47,980 | INFO |     macd_chart.html
+2026-05-03 03:45:47,980 | INFO |     model_comparison.csv
+2026-05-03 03:45:47,980 | INFO |     moving_averages.html
+2026-05-03 03:45:47,980 | INFO |     pairplot.png
+2026-05-03 03:45:47,980 | INFO |     return_volatility.png
+2026-05-03 03:45:47,980 | INFO |     roc_curves.png
+2026-05-03 03:45:47,980 | INFO |     rsi_chart.html
+2026-05-03 03:45:47,980 | INFO |     sentiment_over_time.html
+2026-05-03 03:45:47,980 | INFO |     trading_insights.json
+2026-05-03 03:45:47,980 | INFO |     wordcloud.png
+2026-05-03 03:45:47,980 | INFO | ============================================================
